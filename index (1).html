@@ -93,7 +93,7 @@ legend{color:var(--brass);padding:0 6px}
 <dialog id="m"><button class="x" aria-label="Close" onclick="m.close()">×</button><div class="mv" id="mv"></div></dialog>
 
 <script>
-const API = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+const API = 'https://script.google.com/macros/s/AKfycbxQMksSjdXuwHpz87x4pgFHvWG4ZJyXw8UgjA6T4Xr8M2ciSk4dNT4XnxwvAKRxnoP1/exec';
 const $ = s => document.querySelector(s), pad = n => String(n).padStart(2, '0');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t = new Date();

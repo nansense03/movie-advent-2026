@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Advent 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pine:#0e2620;--pine2:#173a30;--ink:#f4ead5;--mute:#a9b8aa;--brass:#e3b05b;--door:#9d2f2a;--door2:#b83c34}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1f4d3d,var(--pine) 62%);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;padding:16px 16px 48px}
+main{max-width:880px;margin:0 auto;position:relative}
+h1{font:600 clamp(2.2rem,7vw,3.4rem)/1.05 Fraunces,Georgia,serif;text-align:center;margin:36px 0 6px}
+.sub{text-align:center;color:var(--mute);margin:0 0 6px}
+#count{text-align:center;color:var(--brass);min-height:1.6em;margin:0 0 18px}
+nav{display:flex;gap:8px;justify-content:center;margin-bottom:22px}
+nav button{background:none;border:1px solid #2f5c4b;color:var(--ink);padding:8px 18px;border-radius:99px;font:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--brass);color:#2a1d05;border-color:var(--brass)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.door{aspect-ratio:2/3;border:0;border-radius:6px 6px 3px 3px;position:relative;cursor:pointer;color:var(--ink);font:inherit;padding:0;overflow:hidden;background:repeating-linear-gradient(135deg,var(--door) 0 12px,var(--door2) 12px 24px);box-shadow:inset 0 0 0 2px #00000030,0 6px 14px #0006}
+.door::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 5px);width:10px;background:var(--brass);opacity:.85}
+.door b{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pine);color:var(--brass);font:600 1.3rem Fraunces,Georgia,serif;border:2px solid var(--brass)}
+.door small{position:absolute;z-index:1;bottom:7px;left:0;right:0;font-size:.75rem;color:#f4ead5cc}
+.door.open{background-size:cover;background-position:center;box-shadow:0 6px 14px #0008}
+.door.open::before{display:none}
+.door.open b{left:8px;top:8px;transform:none;width:34px;height:34px;font-size:1rem;background:#0e2620cc}
+.door.open.today{outline:3px solid var(--brass);outline-offset:3px;animation:glow 2.4s ease-in-out infinite}
+.door.finale{box-shadow:inset 0 0 0 3px var(--brass),0 6px 14px #0006}
+@keyframes glow{50%{box-shadow:0 0 22px 4px #e3b05b88}}
+.note{text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:14px;background:var(--pine2);color:var(--ink);width:min(560px,94vw);padding:0;box-shadow:0 20px 60px #000b}
+dialog::backdrop{background:#000a}
+dialog[open]{animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.mv{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:22px}
+.mv img{width:100%;border-radius:6px;display:block}
+.mv h2{font:600 1.6rem/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
+.meta{color:var(--mute);margin:0 0 10px;font-size:.92rem}
+.pick{color:var(--brass);margin:0 0 10px}
+.mv p{margin:0 0 10px;font-size:.95rem}
+.mv a{color:var(--brass)}
+.x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+@media(max-width:480px){.mv{grid-template-columns:1fr}.mv img{max-width:170px}}
+form{max-width:520px;margin:0 auto;display:grid;gap:10px}
+label{display:grid;gap:3px;color:var(--mute);font-size:.92rem}
+input{background:#0b1f1a;border:1px solid #2f5c4b;border-radius:8px;color:var(--ink);padding:10px 12px;font:inherit;width:100%}
+fieldset{border:1px solid #2f5c4b;border-radius:10px;display:grid;gap:8px;padding:12px}
+legend{color:var(--brass);padding:0 6px}
+.go{background:var(--brass);color:#2a1d05;border:0;border-radius:99px;padding:12px;font:500 1rem 'DM Sans';cursor:pointer}
+.go:disabled{opacity:.6}
+#msg{text-align:center;min-height:1.5em}
+#msg.err{color:#ff9a8f}
+#who{text-align:center;color:var(--mute);margin-top:14px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-24px;color:#fff;opacity:.45;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,108vh)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.door.open.today,dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+  <h1>Movie Advent 2026</h1>
+  <p class="sub">One film a night, Dec 1 to 25. Whoever picked it stays secret until the door opens.</p>
+  <p id="count"></p>
+  <nav>
+    <button id="t1" aria-pressed="true">Calendar</button>
+    <button id="t2" aria-pressed="false">Add your films</button>
+  </nav>
+
+  <section id="cal">
+    <div class="grid" id="grid"></div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section id="sub" hidden>
+    <form id="f" autocomplete="off">
+      <label>Your name<input name="name" required></label>
+      <fieldset>
+        <legend>Your 8 films (Letterboxd links)</legend>
+        <div id="inputs" style="display:grid;gap:8px"></div>
+        <small style="color:var(--mute)">We use your first 6. Films 7 and 8 are backups, used only if someone else already picked the same film.</small>
+      </fieldset>
+      <label>Finale suggestion for Dec 25: the big best-film-ever pick<input name="finale" placeholder="https://letterboxd.com/film/…" required></label>
+      <button class="go" id="send">Send my films</button>
+      <p id="msg" role="status"></p>
+    </form>
+    <p id="who"></p>
+  </section>
+</main>
+
+<dialog id="m"><button class="x" aria-label="Close" onclick="m.close()">×</button><div class="mv" id="mv"></div></dialog>
+
+<script>
+const API = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+const $ = s => document.querySelector(s), pad = n => String(n).padStart(2, '0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t = new Date();
+const todayN = t.getFullYear() > 2026 ? 99 : (t.getFullYear() < 2026 || t.getMonth() < 11) ? 0 : t.getDate();
+const localDate = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+let days = {}, ready = false;
+
+// snow
+for (let i = 0; i < 36; i++) {
+  const s = document.createElement('i');
+  s.textContent = '❄';
+  s.style.cssText = `left:${Math.random()*100}vw;font-size:${8+Math.random()*10}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;
+  $('#snow').appendChild(s);
+}
+
+// tabs
+const show = n => { $('#cal').hidden = n !== 1; $('#sub').hidden = n !== 2; $('#t1').setAttribute('aria-pressed', n === 1); $('#t2').setAttribute('aria-pressed', n === 2); if (n === 2) loadWho(); };
+$('#t1').onclick = () => show(1); $('#t2').onclick = () => show(2);
+
+// calendar
+function render() {
+  $('#grid').innerHTML = Array.from({length: 25}, (_, i) => {
+    const n = i + 1, d = days[n], fin = n === 25 ? ' finale' : '';
+    if (d) return `<button class="door open${n === todayN ? ' today' : ''}${fin}" data-n="${n}" style="background-image:url('${esc(d.poster)}')" aria-label="Day ${n}: ${esc(d.title)}"><b>${n}</b></button>`;
+    return `<button class="door${fin}" data-n="${n}" aria-label="Day ${n}, locked"><b>${n}</b><small>${n === 25 ? 'Finale · ' : ''}Dec ${n}</small></button>`;
+  }).join('');
+  $('#note').textContent = !ready ? 'The schedule isn’t built yet. Check back soon.' : '';
+}
+$('#grid').onclick = e => {
+  const b = e.target.closest('.door'); if (!b) return;
+  const d = days[b.dataset.n];
+  if (!d) { b.animate([{transform:'rotate(-3deg)'},{transform:'rotate(3deg)'},{transform:'none'}], 220); return; }
+  $('#mv').innerHTML = `${d.poster ? `<img src="${esc(d.poster)}" alt="">` : ''}<div>
+    <h2>${esc(d.title)}</h2>
+    <p class="meta">${esc(d.year)} · ${esc(d.director)} · ${esc(d.runtime)} min</p>
+    <p class="pick">Day ${d.day}${d.day === 25 ? ' finale' : ''}, picked by ${esc(d.picker)}</p>
+    <p>${esc(d.synopsis)}</p>
+    <p>🇮🇳 India: ${esc(d.inIN)}<br>🇨🇦 Canada: ${esc(d.inCA)}</p>
+    <p><a href="${esc(d.lb)}" target="_blank" rel="noopener">Open on Letterboxd</a></p></div>`;
+  m.showModal();
+};
+async function load() {
+  try {
+    const r = await (await fetch(`${API}?today=${localDate}`)).json();
+    ready = r.ready; (r.days || []).forEach(d => days[d.day] = d);
+  } catch (e) { $('#note').textContent = 'Couldn’t reach the calendar. Reload to try again.'; }
+  render();
+}
+
+// countdown
+function tick() {
+  const n = new Date(); let tgt, label;
+  if (todayN === 0) { tgt = new Date(2026, 11, 1); label = 'Door 1 opens in'; }
+  else if (todayN < 25) { tgt = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); label = `Door ${todayN + 1} opens in`; }
+  else { $('#count').textContent = ''; return; }
+  const s = Math.max(0, Math.floor((tgt - n) / 1000));
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), mi = Math.floor(s % 3600 / 60);
+  $('#count').textContent = `${label} ${d ? d + 'd ' : ''}${h}h ${mi}m`;
+}
+tick(); setInterval(tick, 30000);
+
+// submission
+$('#inputs').innerHTML = Array.from({length: 8}, (_, i) =>
+  `<input name="f${i}" required placeholder="${i < 6 ? 'Film ' + (i + 1) : 'Backup ' + (i - 5)}: https://letterboxd.com/film/…" aria-label="${i < 6 ? 'Film ' + (i + 1) : 'Backup ' + (i - 5)}">`).join('');
+async function loadWho() {
+  try {
+    const r = await (await fetch(`${API}?action=who`)).json();
+    $('#who').textContent = r.names.length ? `In so far (${r.names.length} of 4): ${r.names.join(', ')}` : 'No one has submitted yet.';
+  } catch (e) {}
+}
+const say = (s, err) => { $('#msg').textContent = s; $('#msg').className = err ? 'err' : ''; };
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target), films = Array.from({length: 8}, (_, i) => fd.get('f' + i).trim());
+  const ok = u => /letterboxd\.com\/film\/|boxd\.it\//i.test(u);
+  if (![...films, fd.get('finale')].every(ok)) return say('Every pick needs a Letterboxd link (letterboxd.com/film/… or boxd.it/…).', true);
+  $('#send').disabled = true; say('Sending…');
+  try {
+    const r = await (await fetch(API, {method: 'POST', body: JSON.stringify({name: fd.get('name'), films, finale: fd.get('finale').trim()})})).json();
+    if (r.ok) { say('You’re in! Sending again later replaces this entry.'); loadWho(); } else say(r.error, true);
+  } catch (x) { say('Couldn’t send. Check your connection and try again.', true); }
+  $('#send').disabled = false;
+};
+load();
+</script>
+</body>
+</html>
